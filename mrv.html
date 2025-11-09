@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>TerraCred — Run MRV</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/app.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="" crossorigin="" />
+    <style>
+        #leafletMap {
+            height: 320px;
+            border-radius: 14px;
+        }
+    </style>
+</head>
+
+<body class="contour has-topbar">
+    <nav class="topbar maxw">
+        <div class="inner">
+            <div class="logo">
+                <div class="logo-icon">TC</div> TerraCred
+            </div>
+            <div class="row">
+            <a class="btn btn-outline" href="dashboard.html">Dashboard</a>
+            <a class="btn btn-outline" href="projects.html">Projects</a>
+            <a class="btn btn-primary" href="mrv.html">Run MRV</a>
+        </div>
+    </nav>
+
+    <section class="maxw grid grid-2" style="padding:1rem;">
+        <div class="card">
+            <div class="card-header"><strong>Area of Interest</strong><span class="badge">Draw / Upload</span></div>
+            <div class="card-body stack">
+                <div id="leafletMap" role="application" aria-label="AOI Map"></div>
+                <div class="row">
+                    <button class="btn btn-outline" onclick="finishPolygon()">Finish Polygon</button>
+                    <label class="btn btn-outline" for="geojsonFile">Upload GeoJSON</label>
+                    <input id="geojsonFile" type="file" accept=".json,.geojson,application/geo+json"
+                        style="display:none" onchange="uploadGeoJSON(event)" />
+                    <button class="btn btn-outline" onclick="pickFromCatalog()">Pick from Catalog</button>
+                    <button class="btn btn-outline" onclick="clearAOI()">Clear</button>
+                </div>
+                <div class="muted" id="aoiSummary">No AOI selected.</div>
+                <label class="row"><input type="checkbox" id="demoToggleMrv" /> <span>Use Demo Mode (Golden
+                        Runs)</span></label>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><strong>Parameters</strong><span class="badge">v0</span></div>
+            <div class="card-body stack">
+                <div class="row">
+                    <div class="field" style="flex:1;">
+                        <label for="paramWindow">Change Window (months)</label>
+                        <select id="paramWindow">
+                            <option>6</option>
+                            <option selected>12</option>
+                            <option>24</option>
+                        </select>
+                    </div>
+                    <div class="field" style="flex:1;">
+                        <label for="paramModel">Model Version</label>
+                        <select id="paramModel">
+                            <option>vv-mrv-0.1</option>
+                            <option selected>vv-mrv-0.2</option>
+                            <option>vv-mrv-0.3</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="field" style="flex:1;">
+                        <label for="paramCI">Confidence Level</label>
+                        <select id="paramCI">
+                            <option>90%</option>
+                            <option selected>95%</option>
+                            <option>99%</option>
+                        </select>
+                    </div>
+                    <div class="field" style="flex:1;">
+                        <label for="paramMask">Uncertainty Mask</label>
+                        <select id="paramMask">
+                            <option>None</option>
+                            <option selected>Conservative</option>
+                            <option>Aggressive</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <button class="btn btn-primary" onclick="runMRV()">Run MRV</button>
+                    <button class="btn btn-outline" onclick="exportCSV()">Export CSV</button>
+                    <button class="btn btn-outline" onclick="exportGeoJSON()">Export GeoJSON</button>
+                </div>
+                <div id="mrvResult" class="muted">No results yet.</div>
+            </div>
+        </div>
+    </section>
+
+    <div id="toast" class="toast">Saved</div>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/charts.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="" crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+    <script src="assets/js/mrv.js"></script>
+</body>
+
+</html>

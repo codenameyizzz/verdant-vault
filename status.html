@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>TerraCred — Status & SLO</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+
+<body class="contour">
+    <nav class="top maxw">
+        <div class="logo">
+            <div class="logo-icon">TC</div> TerraCred
+        </div>
+        <div class="row">
+            <a class="btn btn-outline" href="dashboard.html">Dashboard</a>
+            <a class="btn btn-primary" href="status.html">Status</a>
+        </div>
+    </nav>
+
+    <section class="maxw grid grid-3" style="padding:1rem;">
+        <div class="card">
+            <div class="card-header"><strong>p95 Latency</strong></div>
+            <div class="card-body"><canvas id="chartLatency" height="120"></canvas></div>
+        </div>
+        <div class="card">
+            <div class="card-header"><strong>Uptime</strong></div>
+            <div class="card-body"><canvas id="chartUptime" height="120"></canvas></div>
+        </div>
+        <div class="card">
+            <div class="card-header"><strong>Error Rate</strong></div>
+            <div class="card-body"><canvas id="chartError" height="120"></canvas></div>
+        </div>
+    </section>
+
+    <div id="toast" class="toast">Saved</div>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/charts.js"></script>
+    <script src="assets/js/status.js"></script>
+</body>
+
+</html>

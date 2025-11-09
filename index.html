@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TerraCred — Evidence for Carbon Decisions</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/landing.css" />
+</head>
+
+<body>
+    <nav class="top maxw" aria-label="Global">
+        <div class="logo">
+            <div class="logo-icon">TC</div> TerraCred
+        </div>
+        <div class="row">
+            <a class="btn btn-outline" href="docs.html">Docs</a>
+            <a class="btn btn-outline" href="pricing.html">Pricing</a>
+            <a class="btn btn-primary" href="signin.html" aria-label="Sign in">Sign in</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="maxw hero-inner">
+            <div class="stack">
+                <h1 class="kv">Evidence, Explanations, and Confidence</h1>
+                <h2 class="subtle">for nature-based carbon decisions</h2>
+                <p>Standards-aligned MRV, integrity scoring, and audit lineage—designed for clarity, trust, and speed.
+                </p>
+                <div class="row">
+                    <a class="btn btn-primary" href="dashboard.html">Open App</a>
+                    <a class="btn btn-outline" href="api.html">API Explorer</a>
+                    <span class="btn-chip">Target p95 ≤ 2s</span>
+                </div>
+                <div class="row" id="features">
+                    <div class="badge">MRV</div>
+                    <div class="badge">Integrity & Uncertainty</div>
+                    <div class="badge">Lineage & Audit</div>
+                    <div class="badge">API</div>
+                </div>
+            </div>
+            <div class="mock card" role="img" aria-label="App preview">
+                <span class="btn-chip" style="position:absolute;right:1rem;top:1rem;">Demo Mode</span>
+                <svg viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="g" x1="0" x2="1">
+                            <stop offset="0" stop-color="#d1fae5" />
+                            <stop offset="1" stop-color="#ecfeff" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="800" height="500" fill="url(#g)" />
+                    <rect x="30" y="20" width="480" height="320" fill="#F6FFFB" stroke="#CDEAD9" rx="12" />
+                    <rect x="60" y="50" width="420" height="80" fill="#E7F6EE" rx="8" />
+                    <rect x="60" y="150" width="420" height="170" fill="#fff" stroke="#E3F2EA" rx="8" />
+                    <rect x="540" y="30" width="230" height="120" fill="#fff" stroke="#E3F2EA" rx="8" />
+                    <rect x="540" y="170" width="230" height="170" fill="#fff" stroke="#E3F2EA" rx="8" />
+                    <rect x="540" y="360" width="230" height="120" fill="#fff" stroke="#E3F2EA" rx="8" />
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section class="maxw stack" style="padding:2rem 1rem;">
+        <div class="card">
+            <div class="card-header"><strong>Aligned with ICVCM & VCMI</strong><span class="badge">Standards</span>
+            </div>
+            <div class="card-body">
+                <p>We present metrics with explanations and confidence intervals. Tooltips clarify every term; every run
+                    includes lineage for auditability.</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="toast" class="toast" role="status">Saved</div>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/landing.js"></script>
+</body>
+
+</html>

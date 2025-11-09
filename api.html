@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>TerraCred — API Explorer</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+
+<body class="contour">
+    <nav class="top maxw">
+        <div class="logo">
+            <div class="logo-icon">TC</div> TerraCred
+        </div>
+        <div class="row">
+            <a class="btn btn-outline" href="dashboard.html">Dashboard</a>
+            <a class="btn btn-primary" href="api.html">API Explorer</a>
+        </div>
+    </nav>
+
+    <section class="maxw stack" style="padding:1rem;">
+        <div class="card">
+            <div class="card-header"><strong>API Explorer</strong><span class="badge">/mrv & /score</span></div>
+            <div class="card-body stack">
+                <div class="row">
+                    <div class="field" style="flex:1;">
+                        <label for="apiRoute">Route</label>
+                        <select id="apiRoute">
+                            <option>/mrv</option>
+                            <option>/score</option>
+                        </select>
+                    </div>
+                    <div class="field" style="flex:2;">
+                        <label for="apiPayload">Payload (JSON)</label>
+                        <textarea id="apiPayload" rows="6">{ "aoi": "DEMO-1" }</textarea>
+                    </div>
+                </div>
+                <label class="row"><input type="checkbox" id="demoToggleApi" /> <span>Use Demo Mode (Golden
+                        Runs)</span></label>
+                <div class="row">
+                    <button class="btn btn-primary" onclick="runApi()">Send</button>
+                    <button class="btn btn-outline" onclick="copyCurl()">Copy curl</button>
+                </div>
+                <pre id="apiResponse" class="card"
+                    style="padding:1rem; overflow:auto; background:#0b1220; color:#e2e8f0; border:none;"></pre>
+            </div>
+        </div>
+    </section>
+
+    <div id="toast" class="toast">Saved</div>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/api.js"></script>
+</body>
+
+</html>

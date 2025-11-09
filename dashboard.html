@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Verdant Vault — Dashboard</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+
+<body class="contour has-topbar">
+    <!-- Elegant Topbar -->
+    <header class="topbar">
+        <div class="maxw inner">
+            <div class="logo">
+                <div class="logo-icon">VV</div> Verdant&nbsp;Vault
+            </div>
+            <nav class="nav-links" aria-label="Primary">
+                <a class="nav-pill active" href="dashboard.html">Dashboard</a>
+                <a class="nav-pill" href="projects.html">Projects</a>
+                <a class="nav-pill" href="mrv.html">Run MRV</a>
+                <a class="nav-pill" href="control-center.html">Control Center</a>
+            </nav>
+            <label class="row" style="gap:.4rem"><input type="checkbox" id="demoToggle" /> Demo</label>
+        </div>
+    </header>
+
+    <!-- Slim Hero with quick KPIs -->
+    <section class="hero-slim">
+        <div class="maxw">
+            <div class="row">
+                <div>
+                    <h2 style="margin:0">Welcome back</h2>
+                    <p class="muted" style="margin:.2rem 0 0">Evidence, explanations, and confidence at a glance.</p>
+                </div>
+                <div class="row">
+                    <a class="btn btn-primary" href="mrv.html">New MRV Run</a>
+                    <a class="btn btn-outline" href="control-center.html">Control Center</a>
+                </div>
+            </div>
+            <div class="kpi" role="list">
+                <div class="item" role="listitem">
+                    <div class="label">Projects</div>
+                    <div class="value" id="kpiProjects">—</div>
+                </div>
+                <div class="item" role="listitem">
+                    <div class="label">Last 24h API</div>
+                    <div class="value">1,482</div>
+                </div>
+                <div class="item" role="listitem">
+                    <div class="label">p95 /mrv</div>
+                    <div class="value">0.42s</div>
+                </div>
+                <div class="item" role="listitem">
+                    <div class="label">Uptime</div>
+                    <div class="value">99.98%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <section class="maxw stack" style="padding:1rem;">
+        <div class="grid grid-3">
+            <div class="card">
+                <div class="card-header"><strong>Portfolio AGB</strong><span class="badge">Mean ± CI</span></div>
+                <div class="card-body"><canvas id="chartAgb" height="140" aria-label="AGB chart"></canvas></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><strong>Recent MRV Runs</strong></div>
+                <div id="recentRuns" class="card-body">
+                    <div class="skeleton" style="height:120px;"></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header"><strong>API Usage</strong><span class="badge">Last 24h</span></div>
+                <div class="card-body"><canvas id="chartApi" height="140" aria-label="API usage"></canvas></div>
+            </div>
+        </div>
+        <div class="grid grid-2">
+            <div class="card">
+                <div class="card-header"><strong>Integrity Scores</strong><span class="badge">Top Factors</span></div>
+                <div class="card-body"><canvas id="chartFactors" height="180" aria-label="Top factors"></canvas></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><strong>Loss Trend</strong><span class="badge">Time Series</span></div>
+                <div class="card-body"><canvas id="chartLoss" height="180" aria-label="Loss trend"></canvas></div>
+            </div>
+        </div>
+    </section>
+
+    <div id="toast" class="toast" role="status">Saved</div>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/charts.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    <script>
+        // fill KPI projects quickly
+        (function () { const s = getState(); document.getElementById('kpiProjects').textContent = s.projects.length; })();
+    </script>
+</body>
+
+</html>

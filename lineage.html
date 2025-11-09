@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>TerraCred — Lineage & Audit</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+
+<body class="contour">
+    <nav class="top maxw">
+        <div class="logo">
+            <div class="logo-icon">TC</div> TerraCred
+        </div>
+        <div class="row">
+            <a class="btn btn-outline" href="dashboard.html">Dashboard</a>
+            <a class="btn btn-outline" href="mrv.html">Run MRV</a>
+            <a class="btn btn-primary" href="lineage.html">Lineage</a>
+        </div>
+    </nav>
+
+    <section class="maxw stack" style="padding:1rem;">
+        <div class="card">
+            <div class="card-header"><strong>Lineage & Audit</strong><span class="badge">Per-Run</span></div>
+            <div class="card-body">
+                <table aria-label="Lineage table">
+                    <thead>
+                        <tr>
+                            <th>Run ID</th>
+                            <th>Data Sources</th>
+                            <th>Model</th>
+                            <th>Parameters</th>
+                            <th>Commit</th>
+                            <th>Timestamp</th>
+                            <th>JSON</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lineageTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <div id="toast" class="toast">Saved</div>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/lineage.js"></script>
+</body>
+
+</html>

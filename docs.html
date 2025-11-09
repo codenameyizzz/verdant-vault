@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TerraCred — Docs</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+</head>
+
+<body class="contour">
+    <nav class="top maxw">
+        <div class="logo">
+            <div class="logo-icon">TC</div> TerraCred
+        </div>
+        <div class="row"><a class="btn btn-outline" href="index.html">Home</a><a class="btn btn-outline"
+                href="api.html">API Explorer</a></div>
+    </nav>
+    <section class="maxw stack" style="padding:2rem 1rem;">
+        <div class="card">
+            <div class="card-header"><strong>Overview</strong></div>
+            <div class="card-body">
+                <p>API endpoints: <code>/mrv</code> and <code>/score</code>. Both return lineage: data sources, model
+                    version, parameters, commit hash, and timestamp.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header"><strong>Errors</strong><span class="badge">Codes & Remediation</span></div>
+            <div class="card-body">
+                <ul>
+                    <li><strong>MRV-001</strong>: Invalid AOI. <em>Remedy:</em> Provide Polygon or GeoJSON
+                        FeatureCollection.</li>
+                    <li><strong>MRV-002</strong>: AOI too large. <em>Remedy:</em> Use tiling or reduce extent.</li>
+                    <li><strong>SCORE-001</strong>: Project not found. <em>Remedy:</em> Verify <code>project_id</code>.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

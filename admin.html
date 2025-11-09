@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>TerraCred — Admin</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+
+<body class="contour">
+    <nav class="top maxw">
+        <div class="logo">
+            <div class="logo-icon">TC</div> TerraCred
+        </div>
+        <div class="row">
+            <a class="btn btn-outline" href="dashboard.html">Dashboard</a>
+            <a class="btn btn-primary" href="admin.html">Admin</a>
+        </div>
+    </nav>
+
+    <section class="maxw grid grid-2" style="padding:1rem;">
+        <div class="card">
+            <div class="card-header"><strong>Roles & Access</strong><span class="badge">RBAC</span></div>
+            <div class="card-body stack">
+                <div class="row">
+                    <div class="field" style="flex:1;">
+                        <label>User</label>
+                        <input class="input" value="demo@terracred.example" disabled />
+                    </div>
+                    <div class="field" style="flex:1;">
+                        <label>Role</label>
+                        <select id="roleSelect">
+                            <option>Viewer</option>
+                            <option selected>Analyst</option>
+                            <option>Admin</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-outline" onclick="toast('Role updated (dummy)')">Save</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><strong>API Keys</strong><span class="badge">Masked</span></div>
+            <div class="card-body stack">
+                <div class="row">
+                    <input class="input" id="apiKey" value="tc_live_•••••••••••c0de" disabled />
+                    <button class="btn btn-outline" onclick="rotateKey()">Rotate</button>
+                </div>
+                <div class="row">
+                    <div class="field" style="flex:1;">
+                        <label>IP Allow-List</label>
+                        <input class="input" id="ipList" placeholder="203.0.113.0/24" />
+                    </div>
+                    <button class="btn btn-outline" onclick="toast('IP list saved (dummy)')">Save</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="toast" class="toast">Saved</div>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TerraCred — Sign in</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+</head>
+
+<body class="contour">
+    <nav class="top maxw">
+        <div class="logo">
+            <div class="logo-icon">TC</div> TerraCred
+        </div>
+        <div class="row"><a class="btn btn-outline" href="index.html">Home</a></div>
+    </nav>
+    <section class="maxw stack" style="padding:2rem 1rem;max-width:560px">
+        <div class="card">
+            <div class="card-header"><strong>Sign in</strong><span class="badge">Demo</span></div>
+            <div class="card-body stack">
+                <label>Email</label><input class="input" value="demo@terracred.example" />
+                <label>Password</label><input class="input" type="password" value="••••••••" />
+                <label class="row"><input type="checkbox" id="demoToggle" /> <span>Use Demo Mode (Golden
+                        Runs)</span></label>
+                <div class="row"><a class="btn btn-primary" href="dashboard.html">Continue</a><a class="btn btn-outline"
+                        href="index.html">Cancel</a></div>
+            </div>
+        </div>
+    </section>
+    <div id="toast" class="toast">Saved</div>
+    <script src="assets/js/common.js"></script>
+    <script>bindDemoToggle();</script>
+</body>
+
+</html>
